@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/default}">
+<body>
+<main layout:fragment="content">
+    <h1 class="h4">글 수정</h1>
+    <form th:action="@{/posts/{id}/edit(id=${post.id})}" th:object="${request}" method="post" class="mb-4">
+        <div class="mb-3">
+            <label for="title" class="form-label">제목</label>
+            <input type="text" id="title" class="form-control" th:field="*{title}" maxlength="200" th:classappend="${#fields.hasErrors('title')} ? 'is-invalid'"/>
+            <span th:if="${#fields.hasErrors('title')}" th:errors="*{title}" class="invalid-feedback d-block"></span>
+        </div>
+        <div class="mb-3">
+            <label for="content" class="form-label">내용</label>
+            <textarea id="content" class="form-control" th:field="*{content}" rows="8" th:classappend="${#fields.hasErrors('content')} ? 'is-invalid'"></textarea>
+            <span th:if="${#fields.hasErrors('content')}" th:errors="*{content}" class="invalid-feedback d-block"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">수정</button>
+    </form>
+    <a th:href="@{/posts/{id}(id=${post.id})}" class="btn btn-outline-secondary">글 보기</a>
+    <a th:href="@{/posts}" class="btn btn-outline-secondary">목록</a>
+</main>
+</body>
+</html>

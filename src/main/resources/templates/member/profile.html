@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/default}">
+<body>
+<main layout:fragment="content">
+    <h1 class="h4">내 정보</h1>
+    <div class="card mb-4">
+        <div class="card-body">
+            <dl class="row mb-0" th:if="${member}">
+                <dt class="col-sm-2">이메일</dt>
+                <dd class="col-sm-10" th:text="${member.email}"></dd>
+                <dt class="col-sm-2">이름</dt>
+                <dd class="col-sm-10" th:text="${member.name}"></dd>
+                <dt class="col-sm-2">권한</dt>
+                <dd class="col-sm-10" th:text="${member.role}"></dd>
+                <dt class="col-sm-2">가입일</dt>
+                <dd class="col-sm-10" th:text="${#temporals.format(member.createdDate, 'yyyy-MM-dd HH:mm')}"></dd>
+            </dl>
+        </div>
+    </div>
+    <h2 class="h5">정보 수정</h2>
+    <form th:action="@{/members/profile(id=${member.id})}" th:object="${updateRequest}" method="post" class="mb-4">
+        <div class="mb-3">
+            <label for="name" class="form-label">이름</label>
+            <input type="text" id="name" class="form-control" th:field="*{name}" th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'"/>
+            <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="invalid-feedback d-block"></span>
+        </div>
+        <div class="mb-3">
+            <label for="newPassword" class="form-label">새 비밀번호 (변경 시에만 입력)</label>
+            <input type="password" id="newPassword" class="form-control" th:field="*{newPassword}" th:classappend="${#fields.hasErrors('newPassword')} ? 'is-invalid'"/>
+            <span th:if="${#fields.hasErrors('newPassword')}" th:errors="*{newPassword}" class="invalid-feedback d-block"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">수정</button>
+    </form>
+    <a th:href="@{/}" class="btn btn-outline-secondary">홈</a>
+</main>
+</body>
+</html>

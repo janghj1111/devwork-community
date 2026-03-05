@@ -1,0 +1,52 @@
+# Devwork_Community - 1단계 포트 적용 (겹치지 않는 포트)
+# API: 9180, Frontend: 5180, MySQL: 13306
+
+services:
+  db:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: devwork_root
+      MYSQL_DATABASE: devwork_community
+      MYSQL_USER: devwork
+      MYSQL_PASSWORD: devwork_secret
+    ports:
+      - "13306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "9180:9180"
+    environment:
+      NODE_ENV: development
+      PORT: 9180
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: devwork
+      DB_PASSWORD: devwork_secret
+      DB_NAME: devwork_community
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5180:5180"
+    environment:
+      VITE_API_URL: http://localhost:9180
+    depends_on:
+      - api
+
+volumes:
+  mysql_data:
